@@ -10,6 +10,7 @@
 | 2 | `CREATE_DW_TABLES.sql` | Виміри, факти, staging, журнали (видаляє наявні таблиці) |
 | 3 | `CREATE_DW_PROCEDURES.sql` | Процедури ETL і `vw_ETL_RunSummary` |
 | 4 | `INSERT_DW_REFERENCE.sql` | Державні свята 2021–2027 |
+| 5 | `CREATE_DW_REPORT_OBJECTS.sql` | Об'єкти для звітів SSRS: `vw_ContractInfo`, `fn_PremisesStateOnDate`, індекси |
 
 Далі запускається пакет із [`../SSIS_Projects`](../SSIS_Projects/).
 
