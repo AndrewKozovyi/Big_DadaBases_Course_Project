@@ -18,4 +18,6 @@ SSMS, підключення до сервера під `sa`. Скрипти в�
 
 Після `CREATE_TABLES.sql` кроки 3–7 треба виконати знову.
 
+Перевірка обмежень і тригерів — `TEST_CONSTRAINTS.sql`: некоректні вставки в транзакції з `ROLLBACK`, очікувані помилки `50001` і `CK_Tenant_Phone`.
+
 Далі — генерація даних: [`../DataGeneration`](../DataGeneration/README.md).
