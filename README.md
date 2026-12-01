@@ -21,6 +21,17 @@
 | 4. OLAP (SSAS) | Куб «Оренда»: 6 вимірів, 6 груп мір, 22 обчислювані міри (YTD, PY, YoY, MoM, ковзні середні, рейтинги), 3 KPI, 3 перспективи, партиції MOLAP / HOLAP, агрегації |
 | 5. Звіти (SSRS) | 7 звітів і 1 підзвіт: таблиці, матриці з drill-down, діаграми, панель керівника. Параметри всіх п'яти типів, drillthrough, кешування, підписка |
 
+## Потік даних
+
+```mermaid
+flowchart LR
+    G["T-SQL скрипти<br/>генерації даних"] --> R[("Rental<br/>OLTP, 3НФ")]
+    R -->|"SSIS: Rental_ETL.dtsx<br/>FULL / INCREMENTAL"| DW[("RentalDW<br/>схема «зірка»")]
+    DW -->|"обробка куба"| C{{"SSAS: куб «Оренда»<br/>MOLAP / HOLAP"}}
+    DW --> S["SSRS: 7 звітів<br/>localhost/Reports"]
+    C --> S
+```
+
 ## Технології
 
 - SQL Server 2022 Developer: Database Engine, Analysis Services (Multidimensional), Reporting Services
